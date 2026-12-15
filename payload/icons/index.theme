@@ -1,0 +1,18 @@
+[Icon Theme]
+Name=IRBIS Desktop
+Inherits=Adwaita,hicolor
+Directories=scalable/apps,scalable/places
+
+[scalable/apps]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=256
+Context=Applications
+
+[scalable/places]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=256
+Context=Places

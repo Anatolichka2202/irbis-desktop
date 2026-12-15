@@ -1,0 +1,10 @@
+style "irbis-panel" {
+    fg[NORMAL] = "#ffffff"
+    fg[PRELIGHT] = "#ffffff"
+    fg[ACTIVE] = "#ffffff"
+    bg[NORMAL] = "#132338"
+    bg[PRELIGHT] = "#2e4866"
+    bg[ACTIVE] = "#234466"
+}
+widget "panel*" style "irbis-panel"
+widget "*panel*GtkButton*" style "irbis-panel"

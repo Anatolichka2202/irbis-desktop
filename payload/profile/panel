@@ -1,0 +1,88 @@
+# Port of the C-EO / Botspot bottom panel, adapted for Debian LXPanel.
+Global {
+    edge=bottom
+    align=left
+    margin=0
+    widthtype=percent
+    width=100
+    height=@HEIGHT@
+    iconsize=@ICON@
+    transparent=1
+    tintcolor=#132338
+    alpha=255
+    autohide=0
+    setdocktype=1
+    setpartialstrut=1
+    usefontcolor=1
+    fontcolor=#ffffff
+    background=0
+}
+Plugin {
+    type=launchbar
+    Config {
+        Button {
+            id=irbis-start.desktop
+        }
+    }
+}
+Plugin {
+    type=space
+    Config {
+        Size=6
+    }
+}
+Plugin {
+    type=launchtaskbar
+    expand=1
+    Config {
+        LaunchTaskBarMode=2
+        IconsOnly=1
+        UseMouseWheel=0
+        UseUrgencyHint=1
+        FlatButton=1
+        GroupedTasks=1
+        spacing=4
+        Button {
+            id=irbis-browser.desktop
+        }
+        Button {
+            id=irbis-files.desktop
+        }
+        Button {
+            id=irbis-video.desktop
+        }
+    }
+}
+Plugin {
+    type=tray
+}
+Plugin {
+    type=batt
+    Config {
+        HideIfNoBattery=1
+    }
+}
+Plugin {
+    type=launchbar
+    Config {
+        Button {
+            id=irbis-sound.desktop
+        }
+    }
+}
+Plugin {
+    type=dclock
+    Config {
+        ClockFmt=%H:%M%n%d.%m.%Y
+        TooltipFmt=%A, %d %B %Y
+        BoldFont=0
+        CenterText=1
+    }
+}
+Plugin {
+    type=wincmd
+    Config {
+        Button1=iconify
+        Toggle=1
+    }
+}

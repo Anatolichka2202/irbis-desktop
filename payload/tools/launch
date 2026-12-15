@@ -1,0 +1,59 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: GPL-3.0-only
+"""Launch session defaults without invoking a shell."""
+import os
+import shutil
+import subprocess
+import sys
+
+from gi.repository import Gio, GLib
+
+
+def browser():
+    app = Gio.AppInfo.get_default_for_uri_scheme("https")
+    if app:
+        app.launch([], None)
+    else:
+        for executable in ("x-www-browser", "firefox-esr", "chromium"):
+            if shutil.which(executable):
+                os.execvp(executable, [executable])
+        raise RuntimeError("Веб-браузер не установлен или не выбран.")
+
+
+def execute(target):
+    if target == "browser":
+        browser()
+        return
+    if target == "video":
+        directory = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_VIDEOS)
+        path = directory if directory and os.path.isdir(directory) else os.path.expanduser("~")
+        args = ["pcmanfm", "--profile", "LXDE", path]
+    elif target == "files":
+        args = ["pcmanfm", "--profile", "LXDE", "computer:///"]
+    elif target == "sound":
+        args = ["pavucontrol"]
+    elif target == "lock":
+        for command in (["lxlock"], ["light-locker-command", "--lock"],
+                        ["xscreensaver-command", "-lock"]):
+            if shutil.which(command[0]):
+                subprocess.run(command, check=True)
+                return
+        raise RuntimeError("В сеансе не установлена программа блокировки экрана.")
+    else:
+        raise RuntimeError(f"Неизвестное действие: {target}")
+    os.execvp(args[0], args)
+
+
+if __name__ == "__main__":
+    try:
+        execute(sys.argv[1])
+    except (RuntimeError, OSError, GLib.Error, subprocess.CalledProcessError) as error:
+        import gi
+        gi.require_version("Gtk", "3.0")
+        from gi.repository import Gtk
+        dialog = Gtk.MessageDialog(message_type=Gtk.MessageType.ERROR,
+                                   buttons=Gtk.ButtonsType.CLOSE,
+                                   text="Не удалось открыть приложение")
+        dialog.format_secondary_text(str(error))
+        dialog.run()
+        sys.exit(1)

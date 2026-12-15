@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="sky" x2="90%" y2="100%">
+      <stop stop-color="#081930"/>
+      <stop offset=".52" stop-color="#104c78"/>
+      <stop offset="1" stop-color="#6ac5d3"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="73%" cy="36%" r="66%">
+      <stop stop-color="#77def4" stop-opacity=".73"/>
+      <stop offset="1" stop-color="#3298c4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mountains" x2="88%" y2="100%">
+      <stop stop-color="#0f446b"/>
+      <stop offset="1" stop-color="#081628"/>
+    </linearGradient>
+    <linearGradient id="snow" x2="80%" y2="100%">
+      <stop stop-color="#dcf8ff"/>
+      <stop offset="1" stop-color="#339bc2"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#glow)" d="M0 0h1920v1080H0z"/>
+  <path fill="#a4ecff" opacity=".12" d="M0 407l1920-171v62L0 474zm0 135l1920-203v25L0 588z"/>
+  <path fill="#306b88" d="M0 760l232-166 111 63 244-185 175 177 234-179 129 116 169-154 89 92 222-190 315 272v474H0z"/>
+  <path fill="url(#mountains)" d="M0 851l333-126 114 43 252-161 165 85 202-177 72 40 213-218 78 67 71-120 420 534v262H0z"/>
+  <path fill="url(#snow)" d="M1066 515l72 40 213-218 78 67 71-120 206 262-120-59-66-105-53 101-33-32-68-47-46 92-68 8-89 92z"/>
+  <path fill="#45a1c3" opacity=".72" d="M1500 284l22 102 64 101 120 59 214 272-192-104-210-221-51-10zM1351 337l15 67-46 92-68 8 48-69z"/>
+  <path fill="#0e2d49" d="M0 903l302-122 210 57 290-85 138 91 310-106 254 51 231 32 185-40v299H0z"/>
+  <path fill="#081b31" d="M0 953l235-67 185 58 176-57 420 73 260-19 203 30 233-53 208 47v135H0z"/>
+</svg>

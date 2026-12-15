@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=IRBIS Desktop
+
+[X-GNOME-Metatheme]
+GtkTheme=IRBIS-Desktop
+IconTheme=IRBIS-Desktop
+CursorTheme=DMZ-White
+ButtonLayout=menu:minimize,maximize,close
