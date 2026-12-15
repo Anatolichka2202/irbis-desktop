@@ -1,0 +1,21 @@
+# Sourced by Debian Xsession before the window manager starts.
+if [ "$(id -un)" = nina ]; then
+    case "${STARTUP:-}:${DESKTOP_SESSION:-}" in
+        /usr/bin/startlxde:*|startlxde:*|*:LXDE|*:lxde)
+            (
+                umask 077
+                case "${XDG_STATE_HOME:-}" in
+                    /*) irbis_state="$XDG_STATE_HOME/irbis-desktop" ;;
+                    *) irbis_state="$HOME/.local/state/irbis-desktop" ;;
+                esac
+                mkdir -p -- "$irbis_state" || exit
+                [ ! -f "$irbis_state/package-applied" ] || exit 0
+                # Keep any profile already applied using the standalone installer.
+                if [ -f "$irbis_state/active/complete" ] ||
+                    /usr/share/irbis-desktop/install.sh --large >"$irbis_state/package-install.log" 2>&1; then
+                    touch -- "$irbis_state/package-applied"
+                fi
+            ) || :
+            ;;
+    esac
+fi
